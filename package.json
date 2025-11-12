@@ -1,0 +1,12 @@
+{
+  "name": "@flick/create-app",
+  "version": "1.0.0",
+  "description": "Flick project initializer.",
+  "main": "create-flick.js",
+  "bin": {
+    "create-flick-app": "create-flick.js"
+  },
+  "dependencies": {
+    "fs-extra": "^11.1.0"
+  }
+}

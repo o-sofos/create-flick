@@ -1,0 +1,6 @@
+{
+  "name": "@flick/create-app",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": "./create-flick.js"
+}
