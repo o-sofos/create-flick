@@ -1,8 +1,13 @@
 #!/usr/bin/env node
 
-const fs = require("fs");
-const path = require("path");
-const { execSync } = require("child_process");
+import fs from "fs";
+import path from "path";
+import { execSync } from "child_process";
+import { fileURLToPath } from "url";
+
+// Get __dirname equivalent in ES modules
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // 1. Get the project name argument (e.g., 'my-app')
 const projectName = process.argv[2] || "flick-project";
@@ -10,7 +15,7 @@ const rootPath = path.resolve(projectName);
 const templateDir = path.join(__dirname, "template");
 
 // Define the core dependencies to install
-const flickDependencies = ["@flick/core", "@flick/elements", "@flick/helpers"];
+const flickDependencies = ["@flick/core", "@flick/elements"];
 
 // --- Core Script Logic ---
 
@@ -62,7 +67,7 @@ try {
   execSync("npm install", { cwd: rootPath, stdio: "inherit" });
 
   console.log(`\n🎉 Success! Project "${projectName}" is ready.\n`);
-  console.log(`Next steps:\n cd ${projectName}\n npm run dev`);
+  console.log(`Next steps:\n  cd ${projectName}\n  npm run dev`);
 } catch (error) {
   console.error("\n❌ An error occurred during setup:", error.message);
   // Clean up directory if creation failed

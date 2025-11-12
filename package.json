@@ -1,12 +1,29 @@
 {
   "name": "@flick/create-app",
   "version": "1.0.0",
-  "description": "Flick project initializer.",
-  "main": "create-flick.js",
+  "description": "Create Flick apps with one command",
+  "type": "module",
   "bin": {
-    "create-flick-app": "create-flick.js"
+    "create-flick": "./create-flick.js"
   },
-  "dependencies": {
-    "fs-extra": "^11.1.0"
+  "files": [
+    "create-flick.js",
+    "template"
+  ],
+  "keywords": [
+    "flick",
+    "create-app",
+    "starter",
+    "template",
+    "cli",
+    "scaffold"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/o-sofos/create-flick.git"
+  },
+  "engines": {
+    "node": ">=14.0.0"
   }
 }
